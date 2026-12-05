@@ -3,7 +3,7 @@
 **Date:** 2026-12-05  
 **Status:** FIELD OBSERVATION / NOT AN AUTHORITY DOCUMENT / NO PRODUCT, CORE, CONTRACT OR RECEIPT CHANGED
 
-**Po polsku, w trzech zdaniach.** W zamrożonym świecie V1 glut bez celu, który trafi w ścianę, już od niej nie odchodzi: odbija się jego prędkość, ale nie kierunek marszu, i dwie z trzech śmierci zdarzają się przy krawędzi mapy. Ta jedna rzecz tłumaczy część wrześniowego audytu: pustą mapę, wymierające gatunki i wniosek, że „ruchome nisze niszczą świat”. Werdyktu właściciela nie podważa, tylko go wzmacnia: organizm ma kłopot z zachowaniem, a genom umie odpowiedzieć na niego wyłącznie liczbą.
+**Po polsku, w trzech zdaniach.** W zamrożonym świecie V1 glut bez celu, który trafi w ścianę, już od niej nie odchodzi: odbija się jego prędkość, ale nie kierunek marszu, i przy stałych niszach 68% wszystkich śmierci zdarza się przy krawędzi mapy (przy ruchomych 97%). Ta jedna rzecz tłumaczy część wrześniowego audytu: pustą mapę, wymierające gatunki i wniosek, że „ruchome nisze niszczą świat”. Werdyktu właściciela nie podważa, tylko go wzmacnia: organizm ma kłopot z zachowaniem, a genom umie odpowiedzieć na niego wyłącznie liczbą.
 
 ## Why this note exists
 
@@ -39,7 +39,7 @@ Consequence: **a targetless blob that reaches a wall mostly dies there.**
 | wall stays that end in death at the wall | 94.4% | 94.0% |
 | **deaths at a wall, as a share of all deaths** | **68.1%** | **97.0%** |
 
-So the organisms at the walls are not feeding there, were not born there and are not passing by. They walked in without a target and stayed until they died.
+So the organisms at the walls are not feeding there, were not born there and are not passing by. They walked in without a target and stayed until they died. "At a wall" is where an organism was at its last one-second sample. Seven of the twelve moving-niche worlds went through total extinction and auto-reseeding, so the moving column describes a world that is mostly failing.
 
 The retain / revise / experimentalize / V1-only verdict is not mine to give.
 
@@ -116,7 +116,7 @@ For rough scale only: M4a reported 31.02% median occupancy on the same 12x9 meas
 
 **(b) "Low spatial occupation."** A quarter of organism-time is spent at walls, and in a quarter of worlds one niche is dead. Removing the artifact alone takes occupancy from 13.9% to 24.5% at 1800 s (37.0% at 600 s).
 
-**What it does not change.** Founder roots stay at 2 in every twelve-seed configuration. Lineage collapse and the two-specialist attractor remain. The Owner verdict of 2026-09-10 (one shared life policy, low expressive rank) is untouched.
+**What it does not change.** Lineage collapse and the two-specialist attractor remain. Over twelve seeds the median number of founder roots is 1 with moving niches and the frozen boundary, and 2 in every other configuration; no rescue lifts it above 2 at 1800 s. The Owner verdict of 2026-09-10 (one shared life policy, low expressive rank) is untouched.
 
 ### Does it depend on the exact rescue?
 
@@ -164,7 +164,7 @@ It also gives **Probe B (externalised memory, trap/search assay)** a ready basel
 
 The audit recorded "mean speed 1.806 on a hard maximum of 1.9". The counterfactual shows what that clamp is holding back. With both niches alive the world has an energy budget of about 165 per second, and evolution only decides whether it feeds 117 slow organisms or 40 fast ones. Part of the Owner's "too few organisms" is this race.
 
-**Seed selection, stated plainly.** I picked seeds 1, 2, 3 and 6 because in the frozen world they keep both niches, and seeds 4 and 5 do not. That isolates the race from niche loss. The first version of this note did not say so, and the independent checker called the table cherry-picked. Four more seeds show what the selection hides:
+**Seed selection, stated plainly.** I picked seeds 1, 2, 3 and 6 because in the frozen world they never lose a niche in the first 1500 s (`niche-loss.mjs`). Seed 4 loses one for good; seeds 5, 7 and 8 lose one and recover. That isolates the race from niche loss. The first version of this note did not say so, and the independent checker called the table cherry-picked. Four more seeds show what the selection hides:
 
 | speed ceiling | seed 4 | seed 5 | seed 7 | seed 8 |
 | --- | ---: | ---: | ---: | ---: |
@@ -209,6 +209,7 @@ What broke, and is now fixed above:
 - **An undisclosed selection.** The speed table used the four seeds that keep both niches, without saying so.
 - **An over-reading.** "0 of 40 niche losses" is a property of one rescue on one seed set, not of freeing organisms from walls.
 - **Loose history.** I had called the whole stack "machine-qualified" (M3 passed after a repair, its own Owner smoke deferred) and said the redesign "has not started" (a plan and a gap ledger exist; no code does).
+- **A sentence my own table contradicted.** Found on the checker's second pass, over the fixes: I had written that founder roots stay at 2 in every configuration. With moving niches and the frozen boundary the median is 1.
 
 ## How to reproduce
 

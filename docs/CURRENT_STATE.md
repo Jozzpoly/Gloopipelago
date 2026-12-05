@@ -1,7 +1,7 @@
 # Gloopipelago — Current State
 
 **Date:** 2026-12-05 (addendum by a visiting agent, documentation only; the promoted `main` state of 2026-09-10 follows unchanged below)  
-**Status:** OWNER PRODUCT FAIL on the machine-qualified M3 + x40 + M4 stack (2026-09-10). No work since; the redesign has a plan and a gap ledger, no code. `main` itself stops at the M3 contract.
+**Status:** OWNER PRODUCT FAIL (2026-09-10) on the M3 + x40 + M4 stack, after its machine pass. No work since; the redesign has a plan and a gap ledger, no code. `main` itself stops at the M3 contract.
 
 ## Where the lab actually stands (addendum, 2026-12-05)
 
