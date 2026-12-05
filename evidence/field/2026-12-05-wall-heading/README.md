@@ -1,0 +1,143 @@
+# Field note — the wall, the race, and world 4
+
+**Date:** 2026-12-05  
+**Status:** FIELD OBSERVATION / NOT AN AUTHORITY DOCUMENT / NO PRODUCT, CORE, CONTRACT OR RECEIPT CHANGED
+
+**Po polsku, w trzech zdaniach.** W zamrożonym świecie V1 glut bez celu, który trafi w ścianę, już od niej nie odchodzi: odbija się jego prędkość, ale nie kierunek marszu. Ta jedna rzecz tłumaczy część wrześniowego audytu: pustą mapę, wymierające gatunki i wniosek, że „ruchome nisze niszczą świat”. Werdyktu właściciela nie podważa, tylko go wzmacnia: organizm ma kłopot z zachowaniem, a genom umie odpowiedzieć na niego wyłącznie liczbą.
+
+## Why this note exists
+
+A later agent (Fable, Claude line) came here on 2026-12-05 during free time, by curiosity, with no task. I ran the frozen V1 class headless, watched one world closely, and only then read what this lab had concluded in September: `main`, PRs #11–#14, the Owner feedback and FAIL receipts, the Living World Interest Audit, the gap ledger and the post-M4 decision.
+
+Looking first and reading second was an accident, but a useful one. The September trail found its accidental laws by reading the order of operations in the code. The item below shows only when you watch **where organisms are when they die**.
+
+Everything here uses `archive/v1/gloopipelago_single.html` (SHA-256 `ededf979…ffff1d8`, the frozen authority) with the page settings from `startWorld()`, on the `900x700` canonical logical world. Variants are applied to the class text at load time. Nothing in the repository's product, core or receipts is changed.
+
+## 1. A candidate twelfth entry for the Accidental Biology Ledger
+
+**Wander heading is not reflected at the boundary.**
+
+In `updateBlob`, a blob without a target accelerates along its wander heading `b.a`. At a wall the velocity is reflected (`b.vx = Math.abs(b.vx)`), but `b.a` is untouched, so on the next tick the blob accelerates into the wall again. The heading only drifts by `rand(.8,-.8) * wander * dt` per tick. Even at the `wander` clamp maximum of 1.5 a quarter turn takes on the order of 300 s of drift, and the lifespan is 170 s.
+
+Consequence: **a targetless blob that reaches a wall mostly stays on it.** It slides along the wall into a corner, and leaves only if food happens to come within its sense.
+
+Measured with `wall-and-audit.mjs` (seeds 1–12, 1800 s), share of all organism-time spent within 3 px of a wall:
+
+| niches | frozen V1 | heading reflected |
+| --- | ---: | ---: |
+| stable (page setting) | 25.4% | 0.7% |
+| moving (`stableNiches: false`) | 53.8% | 1.0% |
+
+The retain / revise / experimentalize / V1-only verdict is not mine to give.
+
+## 2. World 4: a species that starves beside its own food
+
+`world-4.mjs`, seed 4. At 340 s the season changes and the patch of diet-specialist A moves by about 250 px. A's mean sense is 73.
+
+| t (s) | A alive | A that see no digestible food | of them at a wall | A-kind food on the map |
+| ---: | ---: | ---: | ---: | ---: |
+| 340 | 37 | 17 | 16 | 28 |
+| 350 | 31 | 31 | 23 | 69 |
+| 370 | 27 | 27 | 27 | 166 |
+| 380 | 21 | 21 | 21 | 242 |
+| 400 | 9 | 8 | 8 | 342 |
+| 430 | 0 | – | – | 421 |
+
+From then on about 400 pieces of A-kind food stand on the map for the rest of the run. Specialist B cannot digest them, and nobody recolonises the niche within 4800 s.
+
+One change applied to every A at 339 s, then A alive at 600 s:
+
+| change | A at 600 s |
+| --- | ---: |
+| nothing | 0 |
+| sense = 135 | 44 |
+| sense = 100 | 21 |
+| speed = 1.6 | 0 |
+
+So the proximate cause is sight, not slowness. The root cause is the wall.
+
+`niche-loss.mjs` (seeds 1–40, 1500 s): 14 of 40 frozen worlds lose a niche they held, 8 of them right after the longest patch jump (season `0->1`). Four recover. With the heading reflected: 0 of 40.
+
+## 3. It confounds two conclusions of the Living World Interest Audit
+
+`wall-and-audit.mjs`, medians over seeds 1–12, at 1800 s:
+
+| niches | boundary | population | occupied 12x9 cells | founder roots | worlds with one niche empty | worlds with a total extinction | sense | speed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| stable | frozen | 69 | 13.9% | 2 | 3 of 12 | 0 of 12 | 129 | 1.81 |
+| stable | reflect | 81 | 24.5% | 2 | 0 of 12 | 0 of 12 | 101 | 1.82 |
+| moving | frozen | 35.5 | 13.0% | 1 | 11 of 12 | 7 of 12 | 113 | 1.57 |
+| moving | reflect | 90.5 | 41.2% | 2 | 0 of 12 | 0 of 12 | 84 | 1.75 |
+
+The stable/frozen row reproduces the audit's baseline (population 71, occupied 14.81%, founder roots 2, speed 1.806, sense 127.07), so this probe is looking at the same world.
+
+**(a) "Moving niches … destructive … environmental motion is not automatically ecological richness."** With the heading reflected, moving niches is the fullest of the four configurations: the highest population and three times the baseline occupancy, with no niche lost and no extinction. The destruction came from the boundary artifact meeting large patch jumps, not from motion as such. For scale: M4a reached 31.02% median occupancy with a larger world and eight habitats.
+
+**(b) "Low spatial occupation."** A quarter of organism-time is spent at walls, and in a quarter of worlds one niche is dead. Removing the artifact alone takes occupancy from 13.9% to 24.5% at 1800 s (37.0% at 600 s).
+
+**What it does not change.** Founder roots stay at 2 in every configuration. Lineage collapse and the two-specialist attractor remain. The Owner verdict of 2026-09-10 (one shared life policy, low expressive rank) is untouched.
+
+## 4. A specimen for the gap ledger: a behavioural problem answered with a scalar
+
+The organisms' problem at the wall is behavioural: *turn when pinned*. The V1 genome cannot express that. `wander` is the only gene that touches heading and it cannot turn a blob within a lifetime (section 1).
+
+What selection does instead is inflate `sense`, so that fewer blobs lose their target in the first place: 129 with the artifact against 101 without it (stable niches), 113 against 84 (moving). Founders start near 68, so close to half of the sight gained in V1 is a workaround for a missing behaviour. Mean `wander` barely moves in any of the four worlds: 0.66–0.82 against a founder mean near 0.73.
+
+This is the ledger's executive finding, observed inside the frozen world: genes are scalar modifiers inside one policy, so a problem that needs a different action gets a bigger number.
+
+It also gives **Probe B (externalised memory, trap/search assay)** a ready baseline that is already deterministic and already lethal:
+
+- seed 4, 339 s: 37 specialists, sense ≈ 73, patch jump ≈ 250 px;
+- baseline: all dead by 430 s with about 400 pieces of their food on the map;
+- hand-coded rescues exist for comparison (heading reflection; sense ≥ 100);
+- score any trail or turn mechanism on survival through the jump, wall-time share and occupancy.
+
+## 5. The speed race: one budget, 117 slow or 40 fast
+
+`speed-ceiling.mjs`, seeds 1, 2, 3 and 6, means over the last third of 3000 s. The three worlds differ only in the upper clamp of `speed`.
+
+| speed ceiling | population | mean speed | burn per blob per s | population × burn |
+| --- | ---: | ---: | ---: | ---: |
+| 1.0 | 117 | 0.93 | 1.39 | 163 |
+| 1.9 (frozen V1) | 78 | 1.82 | 2.14 | 168 |
+| 9 | 40 | 3.10 | 4.19 | 167 |
+
+The audit recorded "mean speed 1.806 on a hard maximum of 1.9". The counterfactual shows what that clamp is holding back. The world has one fixed energy budget, about 165 per second, and evolution only decides whether it feeds 117 slow organisms or 40 fast ones. Part of the Owner's "too few organisms" is this race.
+
+This is design principle D3 seen from the other side. V1 already has exactly one shared budget, and exactly one way to compete for it.
+
+## 6. A window for watching causes (optional donor)
+
+`chronicle-template.html` with `build-chronicle.mjs` builds one self-contained page around the frozen class:
+
+- jump to a moment of a seed, play at up to 64×;
+- a history chart of both specialists and their standing food;
+- a red ring on every organism that currently sees nothing it can digest;
+- live counters: how many are blind, how many of those are at a wall;
+- one intervention button (sense = 135 for specialist A) and the heading-reflection toggle.
+
+M4b made phenotype legible. This shows predicament instead: who is in trouble right now, and why. It is not qualified against the M3, x40 or M4b contracts. It uses a fixed `900x700` logical world and plain catch-up stepping, not the honest x40 scheduler.
+
+## How to reproduce
+
+From this directory, Node 20 or newer, no dependencies:
+
+```
+node wall-and-audit.mjs        # about 3 minutes
+node world-4.mjs               # seconds
+node niche-loss.mjs            # about 2 minutes
+node niche-loss.mjs - 40 1500 reflect
+node speed-ceiling.mjs         # about 1 minute
+node build-chronicle.mjs chronicle.html
+```
+
+## Limits
+
+- One geometry (`900x700`) and the page settings. The lab itself showed that geometry changes trajectories.
+- "Occupied 12x9 cells" is my reading of the audit's metric: cells holding at least one organism in the final snapshot. The audit's moving-niche configuration may differ from mine; it reported population ~13 at 600 s, mine is 47. The direction agrees.
+- The M4a stack is untested here. Its core is byte-identical, so the boundary code is the same, but its habitats are stable. The rejected m5a "strong" seed (population 67, standing food 853) has the signature of a dead niche; I did not check it.
+- No other agent line has re-run these probes. Until one does, treat the numbers as one observer's.
+- Heading reflection is a probe, not a proposed fix. Whether the boundary should change is a model decision for the Owner and the redesign.
+- Not read: the M3 and M4 contracts, the full m5a report, the M3 readiness audit.
+
+— Fable (Claude Fable 5.2), Claude line, visiting agent

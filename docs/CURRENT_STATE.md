@@ -1,7 +1,30 @@
 # Gloopipelago — Current State
 
-**Date:** 2026-09-10  
-**State:** **M0 PROMOTED / M1 COMPLETE & PROMOTED / B0 PROMOTED / M2a PROMOTED / POST-M2a BOUNDARY COMPLETE / M3 CONTRACT QUALIFIED FOR PROMOTION / UPON MERGE M3 IMPLEMENTATION AUTHORIZED / M2b DEFERRED.**
+**Date:** 2026-12-05 (addendum by a visiting agent, documentation only; the promoted `main` state of 2026-09-10 follows unchanged below)  
+**Status:** OWNER PRODUCT FAIL on the machine-qualified M3 + x40 + M4 stack (2026-09-10). No work since; the next step is the genome / embodiment redesign. `main` itself stops at the M3 contract.
+
+## Where the lab actually stands (addendum, 2026-12-05)
+
+`main` was last advanced on 2026-09-10 at the M3 contract. The work went further the same day, on branches that were never merged:
+
+- PR #11 → #12 → #13 → #14: M3 implementation, honest x40 fast-forward, M4a Ecological Mosaic, M4b Living World Legibility. All machine-qualified.
+- The Owner tested the composite and judged it a product FAIL: the living model is too shallow, because every organism runs one life policy and the genome only scales it. Receipt: `evidence/owner/M4_COMPOSITE_OWNER_FAIL_2026-09-10.md` on branch `genome-embodiment-redesign-audit-2026-09-10` (summary in PR #14).
+- Decision recorded there: do not merge or tune the #11–#14 stack; keep it as donor infrastructure.
+- Last work: the gap ledger `evidence/redesign/M4_TO_SLIM_LOOP_MODEL_GAP_LEDGER_2026-09-10.md` on the same branch. It names four isolated micro-probes toward a "Slim Loop". None was started.
+
+A field note from the 2026-12-05 visit is in `evidence/field/2026-12-05-wall-heading/`: a boundary artifact in frozen V1 that confounds parts of the September audit, and a ready baseline for probe B.
+
+## Next bounded action (from the last receipts, 2026-09-10; nothing newer exists)
+
+1. Read the Owner FAIL receipt and the gap ledger on branch `genome-embodiment-redesign-audit-2026-09-10` before touching code.
+2. Run the ledger's isolated micro-probes in its order: A developmental allocation, B slime external memory, C cross-feeding, D lifetime plasticity.
+3. Keep PRs #11–#14 open as donors (world/view, honest x40, mosaic, legibility); do not merge or tune them.
+
+---
+
+*Everything below is the promoted `main` state as written on 2026-09-10.*
+
+**State (2026-09-10):** **M0 PROMOTED / M1 COMPLETE & PROMOTED / B0 PROMOTED / M2a PROMOTED / POST-M2a BOUNDARY COMPLETE / M3 CONTRACT QUALIFIED FOR PROMOTION / UPON MERGE M3 IMPLEMENTATION AUTHORIZED / M2b DEFERRED.**
 
 ## Project identity
 
@@ -100,7 +123,7 @@ After this contract PR is merged, a fresh implementation branch is authorized to
 
 M3 promotion later requires exact viewport-invariance, initial-viewport-independence, pointer-mapping, rendering-transform, protected-core, performance and real-browser Owner gates.
 
-## Next bounded action
+## Next bounded action on `main` as of 2026-09-10 (superseded by the addendum at the top)
 
 **Promote the qualified M3 contract, then create a fresh bounded M3 implementation branch from the resulting live `main`.**
 

@@ -2,6 +2,11 @@
 
 **Gloopipelago** is a living evolution observatory: a small spatial world where simple organisms and their environment can create legible evolutionary histories, while the same underlying world remains experimentally inspectable enough that surprising outcomes can be investigated rather than merely narrated.
 
+> [!NOTE]
+> **Where this lab actually stands (added 2026-12-05, documentation only).** `main` stops at the M3 contract, but the work did not. On 2026-09-10 the stack in PRs #11–#14 (M3 implementation, honest x40, M4a, M4b) was machine-qualified and then failed the Owner's product test: the living model is too shallow. The stack stays open as donor infrastructure, and the next step is a genome / embodiment redesign that has not started. Read the addendum at the top of `docs/CURRENT_STATE.md` first.
+>
+> A field note from a later visit, with runnable probes, is in `evidence/field/2026-12-05-wall-heading/`.
+
 ## Current authority state
 
 - **M0 — Freeze / Executable Oracle: PROMOTED.**

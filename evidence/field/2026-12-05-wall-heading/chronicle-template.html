@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronika świata numer 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Układ: po lewej świat i pod nim wykres dziejów, po prawej wąski dziennik obserwatora. Jeden świat wizualny: noc nad archipelagiem. */
+  :root{
+    color-scheme:dark;
+    --noc:#0a0e13;          /* tło strony i świata */
+    --plansza:#10161d;      /* panel dziennika */
+    --kreska:#232e3a;       /* linie i obramowania */
+    --tekst:#e8eff6;
+    --cichy:#8d9bab;
+    --niebieski:#55b9e1;    /* gatunek A i jego jedzenie */
+    --pomaranczowy:#f2ac4c; /* gatunek B i jego jedzenie */
+    --alarm:#ff5f5f;        /* glut, który nie widzi jedzenia */
+    --tytul:"Fraunces",Georgia,"Times New Roman",serif;
+    --pismo:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+    --liczby:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--noc);color:var(--tekst);font-family:var(--pismo);font-size:14px;line-height:1.5}
+  .uklad{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100%}
+  .scena{position:relative;min-width:0;display:flex;flex-direction:column;min-height:0}
+  #swiat{display:block;width:100%;flex:1;min-height:0;background:var(--noc);cursor:crosshair}
+  #dzieje{display:block;width:100%;height:148px;flex:none;background:#0c1117;border-top:1px solid var(--kreska)}
+  .znacznik{position:absolute;left:14px;top:12px;font-family:var(--liczby);font-size:12px;color:var(--cichy);background:rgba(10,14,19,.8);border:1px solid var(--kreska);border-radius:8px;padding:6px 10px;pointer-events:none}
+  .znacznik b{color:var(--tekst);font-weight:500}
+  .dziennik{border-left:1px solid var(--kreska);background:var(--plansza);padding:20px 18px 28px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+  h1{font-family:var(--tytul);font-weight:650;font-size:26px;line-height:1.15;margin:0;text-wrap:balance}
+  .pod{color:var(--cichy);font-size:13px;margin:6px 0 0}
+  h2{font-family:var(--pismo);font-weight:600;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cichy);margin:0 0 9px}
+  section{border-top:1px solid var(--kreska);padding-top:15px}
+  .rozdzialy{display:grid;gap:6px}
+  button{font:inherit;font-weight:500;color:var(--tekst);background:#161e27;border:1px solid var(--kreska);border-radius:8px;padding:8px 11px;cursor:pointer;text-align:left}
+  button:hover{background:#1c2733;border-color:#34455a}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--niebieski);outline-offset:2px}
+  .rozdzialy button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:baseline}
+  .rozdzialy button span:first-child{font-family:var(--liczby);font-size:12.5px;color:var(--cichy)}
+  .rozdzialy button[aria-pressed="true"]{border-color:var(--niebieski);background:#13222d}
+  #opowiesc{margin:11px 0 0;font-size:14px;color:#d3dde7;min-height:5.9em}
+  .rzad{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  #graj{background:#17303f;border-color:#2f6482;font-weight:600;min-width:86px;text-align:center}
+  .pole{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;color:var(--cichy);font-size:13px}
+  input[type=number]{width:88px;font:inherit;font-family:var(--liczby);background:#0c1117;border:1px solid var(--kreska);color:var(--tekst);border-radius:7px;padding:6px 8px}
+  input[type=range]{width:100%;accent-color:var(--niebieski);margin:4px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:5px 0;text-align:right;font-family:var(--liczby);font-variant-numeric:tabular-nums;font-weight:400}
+  th:first-child,td:first-child{text-align:left;font-family:var(--pismo);color:var(--cichy)}
+  thead th{font-family:var(--pismo);font-size:12.5px;font-weight:600;padding-bottom:7px}
+  tbody tr{border-top:1px solid #1a232d}
+  .a{color:var(--niebieski)} .b{color:var(--pomaranczowy)} .alarm{color:var(--alarm)}
+  .przelacznik{display:flex;gap:10px;align-items:flex-start;margin-top:11px;font-size:13.5px;cursor:pointer}
+  .przelacznik input{margin-top:3px;accent-color:var(--pomaranczowy);width:16px;height:16px;flex:none}
+  .drobne{color:var(--cichy);font-size:12.5px;margin:9px 0 0}
+  .pomiary{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px;color:#d3dde7}
+  .pomiary b{font-family:var(--liczby);font-weight:500;color:var(--tekst)}
+  .legenda{display:grid;gap:5px;font-size:13px;color:#c5d0db;margin:0;padding:0;list-style:none}
+  .kropka{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .stopka{color:var(--cichy);font-size:12px;border-top:1px solid var(--kreska);padding-top:13px}
+  @media (max-width:880px){
+    html,body{height:auto}
+    .uklad{grid-template-columns:1fr;height:auto}
+    #swiat{flex:none;aspect-ratio:9/7;height:auto}
+    .dziennik{border-left:0;border-top:1px solid var(--kreska);overflow:visible}
+  }
+</style>
+</head>
+<body>
+<div class="uklad">
+  <div class="scena">
+    <canvas id="swiat" aria-label="Świat Gloopipelago: gluty i jedzenie"></canvas>
+    <div class="znacznik" id="znacznik"></div>
+    <canvas id="dzieje" aria-label="Wykres liczebności gatunków i jedzenia w czasie"></canvas>
+  </div>
+
+  <aside class="dziennik">
+    <header>
+      <h1>Kronika świata numer 4</h1>
+      <p class="pod">Gloopipelago, pierwsza wersja z września. Symulacja jest nietknięta. Dołożyłem tylko okno, w którym da się przewijać czas i zobaczyć, kto czego nie widzi.</p>
+    </header>
+
+    <section>
+      <h2>Cztery chwile</h2>
+      <div class="rozdzialy" id="rozdzialy">
+        <button type="button" data-t="339"><span>339 s</span><span>Sekunda przed zmianą sezonu</span></button>
+        <button type="button" data-t="352"><span>352 s</span><span>Spiżarnia przeskoczyła</span></button>
+        <button type="button" data-t="395"><span>395 s</span><span>Ślepi przy ścianie</span></button>
+        <button type="button" data-t="600"><span>600 s</span><span>Pełna spiżarnia, nikogo</span></button>
+      </div>
+      <p id="opowiesc"></p>
+    </section>
+
+    <section>
+      <h2>Czas</h2>
+      <div class="rzad">
+        <button type="button" id="graj">Graj</button>
+        <button type="button" id="odNowa">Od zera</button>
+      </div>
+      <label class="pole" for="tempo"><span>Tempo</span><b id="tempoOpis" style="font-family:var(--liczby);font-weight:500;color:var(--tekst)">8×</b></label>
+      <input id="tempo" type="range" min="1" max="64" step="1" value="8">
+      <label class="pole" for="numer"><span>Numer świata</span><input id="numer" type="number" min="1" value="4"></label>
+    </section>
+
+    <section>
+      <h2>Dwa gatunki teraz</h2>
+      <table>
+        <thead><tr><th></th><th class="a">niebiescy</th><th class="b">pomarańczowi</th></tr></thead>
+        <tbody>
+          <tr><td>ile ich jest</td><td id="nA">0</td><td id="nB">0</td></tr>
+          <tr><td>jak daleko widzą</td><td id="wA">–</td><td id="wB">–</td></tr>
+          <tr><td>ilu nie widzi jedzenia</td><td id="sA" class="alarm">–</td><td id="sB" class="alarm">–</td></tr>
+          <tr><td>z nich przy ścianie</td><td id="scA">–</td><td id="scB">–</td></tr>
+          <tr><td>ich jedzenia na mapie</td><td id="fA">0</td><td id="fB">0</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Dwie próby własną ręką</h2>
+      <button type="button" id="wzrok">Daj niebieskim wzrok 135</button>
+      <p class="drobne">Skocz do 339 s, naciśnij i graj. Niebiescy przeżywają zmianę sezonu.</p>
+      <label class="przelacznik" for="odbicie"><input type="checkbox" id="odbicie"><span>Glut, który trafia w ścianę, zawraca. To jedna dopisana linijka, a świat zaczyna się od zera.</span></label>
+      <p class="drobne">Kliknięcie w mapę sypie 18 kawałków jedzenia obu rodzajów, tak jak na oryginalnej stronie.</p>
+    </section>
+
+    <section>
+      <h2>Co zmierzyłem bez okna</h2>
+      <ul class="pomiary">
+        <li>W <b>14 z 40</b> światów jeden gatunek wymiera w pierwszych 1500 sekundach. Z linijką o zawracaniu: w <b>0 z 40</b>.</li>
+        <li>Po 1800 sekundach gluty widzą na <b>129</b> kroków (mediana z 12 światów). W światach z zawracaniem tylko na <b>101</b>.</li>
+        <li>Wyścig o prędkość: gdy prędkość ma sufit 1,0, świat karmi <b>117</b> glutów. Przy suficie 1,9, jak tutaj, <b>78</b>. Bez sufitu <b>40</b>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Jak czytać mapę</h2>
+      <ul class="legenda">
+        <li><span class="kropka" style="background:var(--niebieski)"></span>małe kropki to jedzenie, kolor mówi, czyje</li>
+        <li><span class="kropka" style="background:#6fd08a"></span>zielonkawy glut je oba rodzaje, ale słabo</li>
+        <li><span class="kropka" style="background:transparent;border:1px solid #6b7c8f"></span>cienki okrąg to zasięg wzroku gluta</li>
+        <li><span class="kropka" style="background:transparent;border:2px solid var(--alarm)"></span>czerwona obwódka: nie widzi niczego, co umie strawić</li>
+      </ul>
+    </section>
+
+    <p class="stopka">Symulacja: Gloopipelago V1, plik <span style="font-family:var(--liczby)">archive/v1/gloopipelago_single.html</span>, klasa Simulation słowo w słowo. Okno, wykres i liczenie: Fable, 5 grudnia 2026, w wolnym czasie.</p>
+  </aside>
+</div>
+
+<script type="module">
+/* ===== Gloopipelago V1: wycinek zamrożonego pliku, bez zmian ===== */
+/*__V1__*/
+/* ===== koniec wycinka ===== */
+
+// Wariant: glut, który został dociśnięty do ściany, odbija też kierunek marszu (w V1 odbija się tylko prędkość).
+class SimulationOdbicie extends Simulation {
+  updateBlob(b, dt) {
+    super.updateBlob(b, dt);
+    if (b.x === 0 || b.x === this.width) b.a = Math.PI - b.a;
+    if (b.y === 0 || b.y === this.height) b.a = -b.a;
+  }
+}
+
+const USTAW = { digestExponent: 3, minDigestion: .4, foodRate: 10, foodLifetime: 75, dietJumpRate: .02, stableNiches: true };
+const LW = 900, LH = 700;
+const SRODKI = [[[.24,.30],[.76,.70]],[[.30,.66],[.70,.34]],[[.22,.50],[.78,.50]]];
+const OPOWIESC = {
+  339: 'Sekunda przed zmianą sezonu. Niebieskich jest 37, pomarańczowych 45. Niebiescy widzą na 72 kroki, a za chwilę ich spiżarnia przeskoczy o około 250 kroków w dół mapy.',
+  352: 'Dwanaście sekund po zmianie. Nowe niebieskie jedzenie leży już niżej, ale żaden z 31 niebieskich go nie widzi. Glut bez celu idzie prawie prosto, aż trafi na ścianę.',
+  395: 'Zostało 15 niebieskich. Wszyscy mają czerwoną obwódkę i stoją przy krawędzi świata. Na mapie leży ponad 300 kawałków ich jedzenia.',
+  600: 'Ostatni niebieski zginął około 425 sekundy. Jego jedzenie leży nietknięte, bo pomarańczowi nie umieją go strawić. Tak zostaje: puściłem ten świat do 4800 sekundy i nikt tu nie wrócił.',
+};
+
+const el = Object.fromEntries([...document.querySelectorAll('[id]')].map(e => [e.id, e]));
+const plotno = el.swiat, ctx = plotno.getContext('2d'), wctx = el.dzieje.getContext('2d');
+let sim, dzieje, gra = false, tempo = 8, zalegle = 0, skala = 1, ox = 0, oy = 0, dpr = 1;
+
+function nowySwiat() {
+  const Klasa = el.odbicie.checked ? SimulationOdbicie : Simulation;
+  sim = new Klasa({ seed: Math.max(1, Math.floor(+el.numer.value || 4)), width: LW, height: LH, ...USTAW });
+  dzieje = []; zalegle = 0; zapisz();
+}
+const rodzajGluta = b => b.g.diet < -.5 ? 0 : b.g.diet > .5 ? 1 : null;
+function widzi(b, rodzaj) {
+  const s2 = b.g.sense * b.g.sense;
+  for (const f of sim.foods) if ((f.kind === rodzaj || f.kind === -1) && (f.x - b.x) ** 2 + (f.y - b.y) ** 2 <= s2) return true;
+  return false;
+}
+const przyScianie = b => b.x < 3 || b.y < 3 || b.x > LW - 3 || b.y > LH - 3;
+function stan() {
+  const wynik = [0, 1].map(k => {
+    const g = sim.blobs.filter(b => rodzajGluta(b) === k), slepi = g.filter(b => !widzi(b, k));
+    return { n: g.length, wzrok: g.length ? g.reduce((s, b) => s + b.g.sense, 0) / g.length : NaN, slepi: slepi.length, sciana: slepi.filter(przyScianie).length, jedzenie: sim.foods.filter(f => f.kind === k).length };
+  });
+  return wynik;
+}
+function zapisz() {
+  const [A, B] = stan();
+  dzieje.push({ t: sim.simTime, a: A.n, b: B.n, fa: A.jedzenie, fb: B.jedzenie });
+}
+function kroki(n) {
+  for (let i = 0; i < n; i++) {
+    const przed = Math.floor(sim.simTime);
+    sim.step(1 / 60);
+    if (Math.floor(sim.simTime) !== przed) zapisz();
+  }
+}
+function idzDo(t) { while (sim.simTime < t - 1e-9) kroki(1); }
+
+function wymiar() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  for (const c of [plotno, el.dzieje]) {
+    const r = c.getBoundingClientRect();
+    c.width = Math.max(1, Math.floor(r.width * dpr)); c.height = Math.max(1, Math.floor(r.height * dpr));
+  }
+  const r = plotno.getBoundingClientRect();
+  skala = Math.min(r.width / LW, r.height / LH);
+  ox = (r.width - LW * skala) / 2; oy = (r.height - LH * skala) / 2;
+}
+
+function rysuj() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, plotno.width, plotno.height);
+  ctx.setTransform(dpr * skala, 0, 0, dpr * skala, dpr * ox, dpr * oy);
+  ctx.fillStyle = '#0d131a'; ctx.fillRect(0, 0, LW, LH);
+  ctx.strokeStyle = '#2a3745'; ctx.lineWidth = 1.5; ctx.strokeRect(.75, .75, LW - 1.5, LH - 1.5);
+  SRODKI[sim.season % 3].forEach(([cx, cy], k) => {
+    const R = Math.min(LW, LH) * .2, g = ctx.createRadialGradient(cx * LW, cy * LH, 0, cx * LW, cy * LH, R);
+    g.addColorStop(0, k === 0 ? 'rgba(85,185,225,.11)' : 'rgba(242,172,76,.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx * LW, cy * LH, R, 0, Math.PI * 2); ctx.fill();
+  });
+  for (const f of sim.foods) {
+    ctx.fillStyle = f.rich ? 'rgba(180,240,210,.95)' : (f.kind === 0 ? 'rgba(85,185,225,.88)' : 'rgba(242,172,76,.9)');
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.rich ? 3.5 : 2.3, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const b of sim.blobs) {
+    const g = b.g, v = Math.hypot(b.vx, b.vy), kat = Math.atan2(b.vy, b.vx), barwa = 115 - 75 * g.diet, k = rodzajGluta(b);
+    ctx.strokeStyle = `hsla(${barwa},65%,68%,.17)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x, b.y, g.sense, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = `hsla(${barwa},75%,62%,.35)`; ctx.lineWidth = Math.max(1, g.size * .35);
+    ctx.beginPath(); ctx.moveTo(b.x - Math.cos(kat) * g.size * .6, b.y - Math.sin(kat) * g.size * .6);
+    ctx.lineTo(b.x - Math.cos(kat) * (g.size + v * .12), b.y - Math.sin(kat) * (g.size + v * .12)); ctx.stroke();
+    ctx.fillStyle = `hsl(${barwa},72%,58%)`; ctx.beginPath(); ctx.arc(b.x, b.y, g.size, 0, Math.PI * 2); ctx.fill();
+    if (k !== null && !widzi(b, k)) { ctx.strokeStyle = 'rgba(255,95,95,.95)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(b.x, b.y, g.size + 2.4, 0, Math.PI * 2); ctx.stroke(); }
+    const e = Math.max(0, Math.min(1, b.energy / 140)); ctx.fillStyle = `rgba(255,255,255,${.18 + .65 * e})`;
+    ctx.beginPath(); ctx.arc(b.x + g.size * .25, b.y - g.size * .2, Math.max(1.1, g.size * .2), 0, Math.PI * 2); ctx.fill();
+  }
+  const [A, B] = stan(), l = (x) => Number.isNaN(x) ? '–' : x.toFixed(0);
+  el.nA.textContent = A.n; el.nB.textContent = B.n;
+  el.wA.textContent = l(A.wzrok); el.wB.textContent = l(B.wzrok);
+  el.sA.textContent = A.n ? A.slepi : '–'; el.sB.textContent = B.n ? B.slepi : '–';
+  el.scA.textContent = A.n ? A.sciana : '–'; el.scB.textContent = B.n ? B.sciana : '–';
+  el.fA.textContent = A.jedzenie; el.fB.textContent = B.jedzenie;
+  el.znacznik.innerHTML = `świat <b>${sim.seed}</b> · <b>${Math.floor(sim.simTime + 1e-6)} s</b> · zmiana sezonu za <b>${(34 - sim.simTime % 34).toFixed(0)} s</b> · glutów <b>${sim.blobs.length}</b>`;
+  rysujDzieje();
+}
+
+function rysujDzieje() {
+  const r = el.dzieje.getBoundingClientRect(), W = r.width, H = r.height, lewy = 14, prawy = 14, gora = 24, dol = 20;
+  wctx.setTransform(dpr, 0, 0, dpr, 0, 0); wctx.clearRect(0, 0, W, H);
+  const tMax = Math.max(120, dzieje[dzieje.length - 1].t);
+  const nMax = Math.max(60, ...dzieje.map(h => Math.max(h.a, h.b))), fMax = Math.max(60, ...dzieje.map(h => Math.max(h.fa, h.fb)));
+  const X = t => lewy + (W - lewy - prawy) * t / tMax, Y = (v, mx) => H - dol - (H - gora - dol) * v / mx;
+  wctx.strokeStyle = '#19222c'; wctx.lineWidth = 1;
+  for (let t = 34; t < tMax; t += 34) { wctx.beginPath(); wctx.moveTo(X(t), gora); wctx.lineTo(X(t), H - dol); wctx.stroke(); }
+  wctx.strokeStyle = '#2a3745'; wctx.beginPath(); wctx.moveTo(lewy, H - dol + .5); wctx.lineTo(W - prawy, H - dol + .5); wctx.stroke();
+  const linia = (k, mx, kolor, gr) => { wctx.strokeStyle = kolor; wctx.lineWidth = gr; wctx.beginPath(); dzieje.forEach((h, i) => { const x = X(h.t), y = Y(h[k], mx); i ? wctx.lineTo(x, y) : wctx.moveTo(x, y); }); wctx.stroke(); };
+  linia('fb', fMax, 'rgba(242,172,76,.38)', 1); linia('fa', fMax, 'rgba(85,185,225,.42)', 1);
+  linia('b', nMax, '#f2ac4c', 2); linia('a', nMax, '#55b9e1', 2);
+  const o = dzieje[dzieje.length - 1];
+  for (const [k, kolor] of [['b', '#f2ac4c'], ['a', '#55b9e1']]) { wctx.fillStyle = kolor; wctx.beginPath(); wctx.arc(X(o.t), Y(o[k], nMax), 3.2, 0, Math.PI * 2); wctx.fill(); }
+  wctx.fillStyle = '#8d9bab'; wctx.font = '11.5px "IBM Plex Sans",system-ui,sans-serif'; wctx.textBaseline = 'alphabetic';
+  wctx.textAlign = 'left'; wctx.fillText(`grube linie: ile glutów (skala do ${nMax}) · cienkie: ile ich jedzenia leży na mapie (skala do ${fMax}) · pionowe kreski: zmiany sezonu`, lewy, 15);
+  wctx.fillText('0 s', lewy, H - 5); wctx.textAlign = 'right'; wctx.fillText(`${Math.floor(tMax + 1e-6)} s`, W - prawy, H - 5);
+}
+
+function ustawGre(tak) { gra = tak; el.graj.textContent = gra ? 'Pauza' : 'Graj'; }
+function zaznaczRozdzial(t) {
+  for (const p of el.rozdzialy.querySelectorAll('button')) p.setAttribute('aria-pressed', String(+p.dataset.t === t));
+  el.opowiesc.textContent = OPOWIESC[t] || 'Czas płynie dalej. Kliknij w mapę, żeby sypnąć jedzeniem, albo wróć do jednej z czterech chwil.';
+}
+function skoczDoRozdzialu(t) {
+  el.numer.value = 4; el.odbicie.checked = false;
+  ustawGre(false); nowySwiat(); idzDo(t); zaznaczRozdzial(t); rysuj();
+}
+
+let ostatnio = performance.now();
+function klatka(teraz) {
+  const d = Math.min(.05, (teraz - ostatnio) / 1000); ostatnio = teraz;
+  if (gra) { zalegle += d * tempo * 60; const n = Math.min(4000, Math.floor(zalegle)); zalegle -= n; kroki(n); rysuj(); }
+  requestAnimationFrame(klatka);
+}
+
+el.rozdzialy.addEventListener('click', e => { const p = e.target.closest('button'); if (p) skoczDoRozdzialu(+p.dataset.t); });
+el.graj.onclick = () => { ustawGre(!gra); if (gra) zaznaczRozdzial(-1); };
+el.odNowa.onclick = () => { ustawGre(false); nowySwiat(); zaznaczRozdzial(-1); el.opowiesc.textContent = 'Świat stoi na zerze. Naciśnij Graj.'; rysuj(); };
+el.numer.onchange = el.odNowa.onclick;
+el.odbicie.onchange = el.odNowa.onclick;
+el.tempo.oninput = e => { tempo = +e.target.value; el.tempoOpis.textContent = tempo + '×'; };
+el.wzrok.onclick = () => { sim.blobs.filter(b => rodzajGluta(b) === 0).forEach(b => { b.g.sense = 135; }); rysuj(); };
+plotno.addEventListener('pointerdown', e => {
+  const r = plotno.getBoundingClientRect(), x = (e.clientX - r.left - ox) / skala, y = (e.clientY - r.top - oy) / skala;
+  if (x >= 0 && x <= LW && y >= 0 && y <= LH) { sim.addFood(18, false, { x, y }); rysuj(); }
+});
+addEventListener('resize', () => { wymiar(); rysuj(); });
+
+wymiar(); skoczDoRozdzialu(339); requestAnimationFrame(klatka);
+window.K = { idzDo: t => { idzDo(t); rysuj(); }, stan, sim: () => sim };
+</script>
+</body>
+</html>
