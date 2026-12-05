@@ -104,6 +104,16 @@ It also gives **Probe B (externalised memory, trap/search assay)** a ready basel
 
 The audit recorded "mean speed 1.806 on a hard maximum of 1.9". The counterfactual shows what that clamp is holding back. The world has one fixed energy budget, about 165 per second, and evolution only decides whether it feeds 117 slow organisms or 40 fast ones. Part of the Owner's "too few organisms" is this race.
 
+**Seed selection, stated plainly.** I picked seeds 1, 2, 3 and 6 because in the frozen world they keep both niches, and seeds 4 and 5 do not. That isolates the race from niche loss. As it turns out, they keep both niches at the other two ceilings as well. Four more seeds show what the selection hides, and it makes the budget reading sharper: population × burn is about 165 when both niches live and about 82 when one is dead.
+
+| speed ceiling | seed 4 | seed 5 | seed 7 | seed 8 |
+| --- | ---: | ---: | ---: | ---: |
+| 1.0: population (pop × burn) | 102 (157) | 61 (82) | 61 (82) | 120 (162) |
+| 1.9: population (pop × burn) | 38 (83) | 63 (169) | 81 (169) | 81 (171) |
+| 9: population (pop × burn) | 16 (82) | 42 (178) | 46 (175) | 44 (172) |
+
+Reproduce with `node speed-ceiling.mjs ../../../archive/v1/gloopipelago_single.html 4,5,7,8 3000`. Changing the clamp changes the trajectory, so which worlds lose a niche differs between ceilings.
+
 This is design principle D3 seen from the other side. V1 already has exactly one shared budget, and exactly one way to compete for it.
 
 ## 6. A window for watching causes (optional donor)
