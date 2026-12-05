@@ -4,10 +4,10 @@
 // Part 3: the same world left alone for 4800 s, to see whether the niche is ever recolonised.
 // Uses the frozen V1 Simulation class verbatim; nothing in the repository is changed.
 //
-// Usage: node world-4.mjs [path to gloopipelago_single.html] [seed]
+// Usage: node world-4.mjs [file | -] [seed]
 import fs from 'node:fs';
 
-const file = process.argv[2] || new URL('../../../archive/v1/gloopipelago_single.html', import.meta.url);
+const file = (process.argv[2] && process.argv[2] !== '-') ? process.argv[2] : new URL('../../../archive/v1/gloopipelago_single.html', import.meta.url);
 const SEED = Number(process.argv[3] || 4);
 const html = fs.readFileSync(file, 'utf8');
 const { Simulation } = new Function(html.slice(html.indexOf('function mulberry32'), html.indexOf('const canvas')) + '\nreturn { Simulation };')();

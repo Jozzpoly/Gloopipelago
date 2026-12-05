@@ -3,7 +3,7 @@
 // Optional variant "reflect": a blob pushed against a wall also reflects its wander heading `b.a`
 // (in V1 only the velocity is reflected). The variant is applied to the class text at load time.
 //
-// Usage: node niche-loss.mjs [path to gloopipelago_single.html] [number of seeds] [seconds] [reflect]
+// Usage: node niche-loss.mjs [file | -] [number of seeds] [seconds] [reflect]
 import fs from 'node:fs';
 
 const file = (process.argv[2] && process.argv[2] !== '-') ? process.argv[2] : new URL('../../../archive/v1/gloopipelago_single.html', import.meta.url);

@@ -3,10 +3,10 @@
 //   1.0 (race forbidden), 1.9 (frozen V1), 9 (practically no ceiling).
 // The clamp is changed in the class text at load time; nothing in the repository is changed.
 //
-// Usage: node speed-ceiling.mjs [path to gloopipelago_single.html] [seeds, comma separated] [seconds]
+// Usage: node speed-ceiling.mjs [file | -] [seeds, comma separated] [seconds]
 import fs from 'node:fs';
 
-const file = process.argv[2] || new URL('../../../archive/v1/gloopipelago_single.html', import.meta.url);
+const file = (process.argv[2] && process.argv[2] !== '-') ? process.argv[2] : new URL('../../../archive/v1/gloopipelago_single.html', import.meta.url);
 const seeds = (process.argv[3] || '1,2,3,6').split(',').map(Number), SECONDS = Number(process.argv[4] || 3000);
 const html = fs.readFileSync(file, 'utf8');
 const base = html.slice(html.indexOf('function mulberry32'), html.indexOf('const canvas'));
